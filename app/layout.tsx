@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import '@mantine/core/styles.css';  
+import "@mantine/notifications/styles.css"
+import {
+  ColorSchemeScript,
+  MantineProvider,
+  mantineHtmlProps,
+} from "@mantine/core";
+import { theme } from "./theme";
+import Navbar from "./_homepage-components/NavBar";
+import StoreProvider from "./_store/StoreProvider";
+import { Notifications } from "@mantine/notifications";
+import { TokenExpiryWatcher } from "./_utlis/TokenExpiryWatcher";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,9 +33,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      {...mantineHtmlProps}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <ColorSchemeScript/>
+      </head>
+      <body className="min-h-full flex flex-col">
+        <MantineProvider theme={theme}>
+          <StoreProvider>
+            <TokenExpiryWatcher/>
+            <Navbar/>
+            <Notifications position="top-right" />
+            <main>
+                {children}
+            </main>
+          </StoreProvider>
+        </MantineProvider>
+      </body>
     </html>
   );
 }
