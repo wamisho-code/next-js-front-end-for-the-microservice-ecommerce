@@ -1,3 +1,4 @@
+import { PostProductData } from "@/app/_dtos/PostProductDto";
 import { PostProductRequest } from "@/app/_dtos/PostProductRequest";
 import { ProductDto } from "@/app/_dtos/ProductDto";
 import { UpdateProductDetailsDto } from "@/app/_dtos/UpdateProductDetails";
@@ -6,7 +7,7 @@ import { productBaseApi } from "@/app/_store/baseApis/productBaseApi";
 export const productApi =productBaseApi.injectEndpoints({
     overrideExisting: true,
     endpoints:(builder)=>({
-        postProduct:builder.mutation<void,PostProductRequest>({
+        postProduct:builder.mutation<void,PostProductData>({
             query:(postProductData)=>({
                 url:"/post",
                 method:"POST",

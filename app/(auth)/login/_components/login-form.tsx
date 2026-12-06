@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -19,6 +18,7 @@ import { useLoginSubmit } from "../_actions/loginAction";
 import { useEffect } from "react";
 import { notifications } from "@mantine/notifications";
 import { getErrorMessage } from "@/app/_utlis/getErrorMessage";
+import { SuccessToast } from "@/app/_ui_util_components/toastUtils";
 
 const errorStyles = {
   label: { marginBottom: 4 },
@@ -41,13 +41,7 @@ export default function LoginForm() {
 
   useEffect(()=>{
     if(isSuccess){
-
-      notifications.show({
-        title:"Registration",
-        message:"Login successfully!",
-        color:"green",
-        icon:<IconCheck size={18}/>
-      });
+      SuccessToast("Welcome back", "Login successfully!");
       router.replace(callBackUrl);
     }
     if(isError){

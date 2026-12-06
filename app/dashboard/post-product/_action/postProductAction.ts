@@ -12,6 +12,7 @@ import { tr } from "zod/locales"
 export function postProductAction(){
     const[postProduct,{isLoading,isSuccess,isError,error}]=usePostProductMutation()
     const sellerid=useSelector((state:RootState)=>state.auth.user?.id)
+    console.log(sellerid)
     const router =  useRouter();
     const postProductSubmit= async(data:PostProductData)=>{
         if (!sellerid) {
@@ -20,17 +21,7 @@ export function postProductAction(){
             router.replace("/");
             return;
         }
-
-        const requestdata:PostProductRequest={
-            sellerId:sellerid,
-            name:data.name,
-            description:data.description,
-            category:data.category,
-            imageUrl:data.imageUrl,
-            price:data.price,
-            stockQuantity:data.stockQuantity
-        };
-        await postProduct(requestdata).unwrap();
+        await postProduct(data).unwrap();
     }
     return { postProductSubmit,isLoading,isSuccess,isError,error};
 }

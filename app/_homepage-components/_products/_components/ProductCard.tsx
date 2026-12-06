@@ -2,7 +2,7 @@ import { ProductDto } from "@/app/_dtos/ProductDto";
 import { AspectRatio, Badge, Card, Image, Stack, Text, Title } from "@mantine/core";
 
 export function ProductCard(product: ProductDto) {
-    console.log(`id: ${product.id}`)
+    console.log(`cat: ${product.category}`)
     return (
         <Card withBorder radius="md" padding="md" h="100%">
             <Card.Section>
@@ -17,7 +17,7 @@ export function ProductCard(product: ProductDto) {
 
             <Stack gap="md" mt="md" justify="space-between" style={{ minWidth: 0, flex: 1 }}>
                 <Stack gap="xs">
-                    <Title order={4} lineClamp={1}>
+                    <Title order={4} lineClamp={2} >
                         {product.name}
                     </Title>
                     <Text size="sm" c="dimmed" lineClamp={2}>
