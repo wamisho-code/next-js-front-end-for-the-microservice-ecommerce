@@ -1,12 +1,14 @@
+import { PostProductRequest } from "@/app/_dtos/PostProductRequest";
 import { ProductDto } from "@/app/_dtos/ProductDto";
 import { UpdateProductDetailsDto } from "@/app/_dtos/UpdateProductDetails";
 import { productBaseApi } from "@/app/_store/baseApis/productBaseApi";
 
 export const productApi =productBaseApi.injectEndpoints({
+    overrideExisting: true,
     endpoints:(builder)=>({
-        postProduct:builder.mutation<void,ProductDto>({
+        postProduct:builder.mutation<void,PostProductRequest>({
             query:(postProductData)=>({
-                url:"/product/post",
+                url:"/post",
                 method:"POST",
                 body:postProductData
             }),
@@ -15,15 +17,15 @@ export const productApi =productBaseApi.injectEndpoints({
         }),
         updateProductDetails:builder.mutation<void,UpdateProductDetailsDto>({
             query:(updateProductDetailsData)=>({
-                url:"/product/post",
-                method:"POST",
+                url:"/update",
+                method:"PATCH",
                 body:updateProductDetailsData
             }),
             invalidatesTags:["Product"],
         
         }),
         getProducts:builder.query<ProductDto[],void>({
-            query:()=>"/product/all"
+            query: () =>"/fetch-all"
         }),
         getSpecificProduct:builder.query<ProductDto,number>({
             query:(id)=>`/product/${id}`

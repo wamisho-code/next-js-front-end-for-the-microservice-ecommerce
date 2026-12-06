@@ -4,6 +4,7 @@ import { IconCheck, IconX } from "@tabler/icons-react";
 export function ErrorToast(title:string,message:string="Something went wrong"){
     return(
         notifications.show({
+        id:title,
         title:title,
         message:message,
         color:"red",
@@ -14,6 +15,7 @@ export function ErrorToast(title:string,message:string="Something went wrong"){
 export function SuccessToast(message:string,title:string){
     return(
         notifications.show({
+        id:title,
         title:title,
         message:message,
         color:"green",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,6 +25,8 @@ const errorStyles = {
   error: { marginTop: 6, fontSize: "var(--mantine-font-size-xs)", fontWeight: 500 },
 };
 export default function LoginForm() {
+  const searchParams= useSearchParams()
+  const callBackUrl= searchParams.get("callbackUrl") || "/";
   const {onSubmitLogin,isLoading,isSuccess,isError,error}= useLoginSubmit();
   const router = useRouter();
   const {
@@ -46,7 +48,7 @@ export default function LoginForm() {
         color:"green",
         icon:<IconCheck size={18}/>
       });
-      router.replace("/");
+      router.replace(callBackUrl);
     }
     if(isError){
       
