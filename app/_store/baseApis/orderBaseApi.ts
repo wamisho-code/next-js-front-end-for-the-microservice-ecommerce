@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
 export const orderBaseApi= createApi({
-    reducerPath:"api",
+    reducerPath:"orderapi",
     baseQuery:fetchBaseQuery({
         baseUrl:process.env.NEXT_PUBLIC_ORDER_API_URL,
         prepareHeaders:(headers,{getState})=>{

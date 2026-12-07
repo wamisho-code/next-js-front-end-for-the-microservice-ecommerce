@@ -23,7 +23,7 @@ import { useEffect, useState } from "react";
 
 export default function PostProduuctForm() {
   
-  const errorStyles = {
+  const labelAndErrorStyle = {
   label: { marginBottom: 4 },
   error: { marginTop: 6, fontSize: "var(--mantine-font-size-xs)", fontWeight: 500 },
   };
@@ -83,7 +83,7 @@ export default function PostProduuctForm() {
               <TextInput
                 placeholder="Samsung A23"
                 withAsterisk
-                styles={errorStyles}
+                styles={labelAndErrorStyle}
                 error={errors.name?.message}
                 label="Product Name"
                 {...register("name")}
@@ -91,7 +91,7 @@ export default function PostProduuctForm() {
               <Textarea 
                 withAsterisk 
                 label="Product Description" 
-                styles={errorStyles}
+                styles={labelAndErrorStyle}
                 error={errors.description?.message}
                 {...register("description")}
                 />
@@ -101,7 +101,7 @@ export default function PostProduuctForm() {
                 withAsterisk
                 type="number"
                 label="Price"
-                styles={errorStyles}
+                styles={labelAndErrorStyle}
                 error={errors.price?.message}
                 {...register("price", { valueAsNumber: true })}
 
@@ -112,7 +112,7 @@ export default function PostProduuctForm() {
                 type="number"
                 step={1}
                 label="Quantity in stock"
-                styles={errorStyles}
+                styles={labelAndErrorStyle}
                 error={errors.stockQuantity?.message}
                 {...register("stockQuantity", { valueAsNumber: true })}
               />
@@ -126,7 +126,7 @@ export default function PostProduuctForm() {
                     withAsterisk
                     placeholder="Select Category"
                     data={ProductCategories}
-                    styles={errorStyles}
+                    styles={labelAndErrorStyle}
                     error={errors.category?.message}
                   />
                 )}
@@ -136,7 +136,7 @@ export default function PostProduuctForm() {
                 placeholder="https://yourproduct.com/image.png"
                 withAsterisk
                 label="Image"
-                styles={errorStyles}
+                styles={labelAndErrorStyle}
                 error={errors.imageUrl?.message}
                 {...register("imageUrl")}
               />

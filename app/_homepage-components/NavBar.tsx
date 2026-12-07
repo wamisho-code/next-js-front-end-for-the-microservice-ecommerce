@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
 import {
   ActionIcon, Anchor, Avatar, Box, Burger, Button, Container, Drawer, Group,
-  Stack, Text, ThemeIcon, useComputedColorScheme, useMantineColorScheme,
+  Skeleton, Stack, Text, ThemeIcon, useComputedColorScheme, useMantineColorScheme,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -12,6 +12,8 @@ import {
   IconShoppingBag, IconSun,
 } from "@tabler/icons-react";
 import { RootState } from "../_store/store";
+import { useCheckAuth } from "../_utlis/checkAuthStatus";
+import { useEffect, useState } from "react";
 
 const links = [
   { label: "Home", href: "/" },
@@ -27,7 +29,12 @@ export default function Navbar() {
   const user = useSelector((state: RootState) => state.auth.user);
   const { setColorScheme } = useMantineColorScheme();
   const colorScheme = useComputedColorScheme("light", { getInitialValueInEffect: true });
-  const isLoggedIn = user !== null && user.exp * 1000 > Date.now();
+  const [mounted, setMounted] = useState(false);
+  const { isLoggedIn } = useCheckAuth();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const renderLink = (link: (typeof links)[number]) => {
     const active = pathname === link.href;
@@ -95,7 +102,9 @@ export default function Navbar() {
               <Box lightHidden lh={0}><IconSun size={18} /></Box>
             </ActionIcon>
 
-            {isLoggedIn ? (
+            {!mounted ? (
+              <Skeleton height={38} width={38} circle />
+            ) : isLoggedIn && user?.email ? (
               <Avatar component={Link} href="/profile" size={38} radius="xl" variant="gradient" aria-label="Open profile">
                 {user.email.charAt(0).toUpperCase()}
               </Avatar>

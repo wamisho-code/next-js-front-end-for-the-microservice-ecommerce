@@ -13,6 +13,8 @@ import Navbar from "./_homepage-components/NavBar";
 import StoreProvider from "./_store/StoreProvider";
 import { Notifications } from "@mantine/notifications";
 import { TokenExpiryWatcher } from "./_utlis/TokenExpiryWatcher";
+import NotificationListener from "./_notification/NotificationListener";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MantineProvider theme={theme}>
           <StoreProvider>
             <TokenExpiryWatcher/>
-            <Navbar/>
+            <NotificationListener/>
+            <Suspense fallback={<div style={{ height: 60 }} />}>
+              <Navbar />
+            </Suspense>
             <Notifications position="top-right" />
             <main>
                 {children}
