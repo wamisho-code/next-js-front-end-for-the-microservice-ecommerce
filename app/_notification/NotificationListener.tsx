@@ -7,6 +7,7 @@ import { useNotificationListener } from "./notificationAction";
 export default function NotificationListener() {
     useNotificationListener((n) => {
         notifications.show({
+            autoClose: false,
             title: n.title,
             message: n.message,
             color: "blue",
