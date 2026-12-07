@@ -5,7 +5,6 @@ export function NothingFound(){
     return(
         <Stack>
             <Box
-                visibleFrom="md"
                 style={{
                     display: "flex",
                     alignItems: "center",
@@ -13,7 +12,7 @@ export function NothingFound(){
                     height: "100%",
                 }}
             >
-                <Box w="100%" maw={360} h={{ base: 220, xs: 200, sm: 260, md: 350 }}>
+                <Box w="100%" maw={360} h={{ base: 220, xs: 220, sm: 260, md: 350 }}>
                     <Lottie
                         src="/animation/Emptybox_animation.json"
                         autoplay

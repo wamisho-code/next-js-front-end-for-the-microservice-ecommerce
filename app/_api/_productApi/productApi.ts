@@ -35,7 +35,7 @@ export const productApi = productBaseApi.injectEndpoints({
         }),
 
         getMyProducts: builder.query<ProductDto[],void>({
-            query: (sellerId) => `/get-my-products`,
+            query: () => `/get-my-products`,
             providesTags: ["Product"],
         }),
 
