@@ -15,7 +15,7 @@ export function ProductCard(product: ProductDto) {
                     <Image
                         src={product.imageUrl}
                         alt={product.name}
-                        fit="contain"
+                        fit="cover"
                     />
                 </AspectRatio>
             </Card.Section>

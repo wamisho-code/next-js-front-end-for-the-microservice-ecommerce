@@ -74,9 +74,9 @@ export function ProductDetailUi(){
                     src={data.imageUrl}
                     alt={data.name}
                     radius="lg"
-                    fit="contain"
+                    fit="cover"
                     h="100%"
-                    mih={{ base: 260, md: 400 }}
+                    mih={{ base: 200, md: 400 }}
                     bg="var(--mantine-color-default-hover)"
                 />
 

@@ -27,16 +27,21 @@ export const productApi = productBaseApi.injectEndpoints({
         getProducts: builder.query<ProductDto[], void>({
             query: () => "/fetch-all",
             providesTags: ["Product"],
+            keepUnusedDataFor: 300,
         }),
 
         getSpecificProduct: builder.query<ProductDto, string>({
             query: (id) => `/get/${id}`,
             providesTags: ["Product"],
+            keepUnusedDataFor: 300,
+
         }),
 
-        getMyProducts: builder.query<ProductDto[],void>({
+        getMyProducts: builder.query<ProductDto[], void>({
             query: () => `/get-my-products`,
             providesTags: ["Product"],
+            keepUnusedDataFor: 300,
+
         }),
 
         deleteMyProduct: builder.mutation<boolean, string>({

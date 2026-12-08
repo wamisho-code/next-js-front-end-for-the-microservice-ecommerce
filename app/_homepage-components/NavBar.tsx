@@ -18,7 +18,7 @@ import { useEffect, useState } from "react";
 const links = [
   { label: "Home", href: "/" },
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Orders", href: "/orders" },
+  //{ label: "Orders", href: "/orders" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

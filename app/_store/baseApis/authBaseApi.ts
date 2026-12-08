@@ -19,6 +19,6 @@ export const authBaseApi= createApi({
             return headers;
         }
     }),
-    tagTypes:["User","Product","Notification"],
+    tagTypes:["Auth"],
     endpoints:()=>({})
 })
